@@ -1,0 +1,26 @@
+# FraudGuard
+
+Credit card fraud detection, explained. Built with XGBoost, SHAP and Streamlit.
+
+## Run
+    py -m pip install -r requirements.txt
+    py -m streamlit run app.py
+
+The first run trains the model (about 30 seconds). To use the real Kaggle data, put `creditcard.csv` next to `app.py`,
+delete the `models` folder and run again. Until then the app uses a synthetic stand-in with the same columns.
+
+If the page shows "Restart needed", stop the app (Ctrl+C) and run it once more so the light theme file is picked up.
+
+## Pages
+Overview, Payment test, Guided demo, Live monitor, Investigate, Cost analysis, Model. The glossary is in the top-right corner. The decision rules are fixed (block above 0.50, review above 0.20, false alarm cost $5).
+Payment test demo password: `guard123` (the card locks after 3 wrong tries).
+
+## Files
+- app.py: page setup and composition
+- views.py: one function per page
+- ui.py: HTML components
+- theme.py: design tokens and stylesheet (fonts are bundled in _fonts.py, no internet needed)
+- charts.py: Plotly figures
+- core.py: model, scoring and payment logic
+- data.py, train.py: data loading and training
+- .streamlit/config.toml: theme settings
